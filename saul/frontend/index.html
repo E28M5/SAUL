@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAUL - Compliance Audit Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e1e5e9;
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .framework-list {
+            list-style: none;
+        }
+        
+        .framework-item {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .framework-item strong {
+            text-transform: uppercase;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            color: #6c757d;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SAUL</h1>
+        <p>GraphRAG-powered Compliance Audit Platform for Multinational Corporate Counsel</p>
+    </div>
+    
+    <div class="container">
+        <div class="dashboard">
+            <!-- Frameworks Overview -->
+            <div class="card">
+                <h3>Supported Compliance Frameworks</h3>
+                <ul class="framework-list" id="frameworkList">
+                    <li class="framework-item">
+                        <strong>SOX</strong> - Sarbanes-Oxley Act<br>
+                        <small>Financial reporting and internal controls</small>
+                    </li>
+                    <li class="framework-item">
+                        <strong>FCPA</strong> - Foreign Corrupt Practices Act<br>
+                        <small>Anti-bribery and books & records</small>
+                    </li>
+                    <li class="framework-item">
+                        <strong>GDPR</strong> - General Data Protection Regulation<br>
+                        <small>Data protection and privacy</small>
+                    </li>
+                    <li class="framework-item">
+                        <strong>CSRD</strong> - Corporate Sustainability Reporting Directive<br>
+                        <small>ESG and sustainability reporting</small>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="card">
+                <h3>Platform Statistics</h3>
+                <div class="stats" id="statisticsContainer">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalDocuments">0</div>
+                        <div class="stat-label">Documents</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalEntities">0</div>
+                        <div class="stat-label">Entities</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalControls">12</div>
+                        <div class="stat-label">Controls</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalFindings">0</div>
+                        <div class="stat-label">Findings</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="refreshStatistics()">Refresh Stats</button>
+            </div>
+        </div>
+        
+        <!-- Main Interface Tabs -->
+        <div class="card">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('documents')">Document Processing</button>
+                <button class="tab" onclick="showTab('entities')">Entity Management</button>
+                <button class="tab" onclick="showTab('findings')">Audit Findings</button>
+                <button class="tab" onclick="showTab('simulation')">What-If Simulation</button>
+                <button class="tab" onclick="showTab('crosswalk')">Framework Crosswalk</button>
+            </div>
+            
+            <!-- Document Processing Tab -->
+            <div id="documents" class="tab-content active">
+                <h3>Document Processing</h3>
+                <form id="documentForm">
+                    <div class="form-group">
+                        <label for="docTitle">Document Title</label>
+                        <input type="text" id="docTitle" required placeholder="e.g., Anti-Bribery Policy 2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="docType">Document Type</label>
+                        <select id="docType" required>
+                            <option value="">Select type...</option>
+                            <option value="policy">Policy</option>
+                            <option value="procedure">Procedure</option>
+                            <option value="audit_report">Audit Report</option>
+                            <option value="assessment">Assessment</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="docSource">Source</label>
+                        <input type="text" id="docSource" required placeholder="e.g., Legal Department">
+                    </div>
+                    <div class="form-group">
+                        <label for="docContent">Document Content</label>
+                        <textarea id="docContent" required placeholder="Paste document content here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Process Document</button>
+                </form>
+                <div id="documentResult" class="hidden"></div>
+            </div>
+            
+            <!-- Entity Management Tab -->
+            <div id="entities" class="tab-content">
+                <h3>Entity Management</h3>
+                <form id="entityForm">
+                    <div class="form-group">
+                        <label for="entityName">Entity Name</label>
+                        <input type="text" id="entityName" required placeholder="e.g., European Operations">
+                    </div>
+                    <div class="form-group">
+                        <label for="entityType">Entity Type</label>
+                        <select id="entityType" required>
+                            <option value="">Select type...</option>
+                            <option value="subsidiary">Subsidiary</option>
+                            <option value="department">Department</option>
+                            <option value="system">System</option>
+                            <option value="process">Process</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="entityGeography">Geography</label>
+                        <input type="text" id="entityGeography" required placeholder="e.g., EU, US, APAC">
+                    </div>
+                    <button type="submit" class="btn">Create Entity</button>
+                </form>
+                <div id="entityResult" class="hidden"></div>
+                
+                <h4 style="margin-top: 2rem;">Existing Entities</h4>
+                <div id="entitiesList"></div>
+            </div>
+            
+            <!-- Audit Findings Tab -->
+            <div id="findings" class="tab-content">
+                <h3>Audit Findings</h3>
+                <form id="findingForm">
+                    <div class="form-group">
+                        <label for="controlId">Control ID</label>
+                        <select id="controlId" required>
+                            <option value="">Select control...</option>
+                            <option value="SOX_302">SOX 302 - Management Assessment</option>
+                            <option value="SOX_404">SOX 404 - Internal Controls Assessment</option>
+                            <option value="FCPA_ANTI_BRIBERY">FCPA Anti-Bribery Controls</option>
+                            <option value="GDPR_CONSENT">GDPR Consent Management</option>
+                            <option value="CSRD_DOUBLE_MATERIALITY">CSRD Double Materiality</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="entityId">Entity ID</label>
+                        <input type="text" id="entityId" required placeholder="Enter entity ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="findingDescription">Finding Description</label>
+                        <textarea id="findingDescription" required placeholder="Describe the compliance finding..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="riskLevel">Risk Level</label>
+                        <select id="riskLevel" required>
+                            <option value="">Select risk level...</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Create Finding</button>
+                </form>
+                <div id="findingResult" class="hidden"></div>
+                
+                <h4 style="margin-top: 2rem;">Existing Findings</h4>
+                <div id="findingsList"></div>
+            </div>
+            
+            <!-- Simulation Tab -->
+            <div id="simulation" class="tab-content">
+                <h3>What-If Simulation</h3>
+                <form id="simulationForm">
+                    <div class="form-group">
+                        <label for="simName">Simulation Name</label>
+                        <input type="text" id="simName" required placeholder="e.g., EU Subsidiary Restructure">
+                    </div>
+                    <div class="form-group">
+                        <label for="simDescription">Description</label>
+                        <textarea id="simDescription" required placeholder="Describe the scenario..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="simChanges">Changes (JSON format)</label>
+                        <textarea id="simChanges" required placeholder='{"entity_id": "change_description"}'></textarea>
+                    </div>
+                    <button type="submit" class="btn">Run Simulation</button>
+                </form>
+                <div id="simulationResult" class="hidden"></div>
+            </div>
+            
+            <!-- Crosswalk Tab -->
+            <div id="crosswalk" class="tab-content">
+                <h3>Framework Crosswalk Analysis</h3>
+                <form id="crosswalkForm">
+                    <div class="form-group">
+                        <label for="crosswalkControlId">Control ID</label>
+                        <select id="crosswalkControlId" required>
+                            <option value="">Select control...</option>
+                            <option value="SOX_302">SOX 302 - Management Assessment</option>
+                            <option value="SOX_404">SOX 404 - Internal Controls Assessment</option>
+                            <option value="FCPA_ANTI_BRIBERY">FCPA Anti-Bribery Controls</option>
+                            <option value="GDPR_CONSENT">GDPR Consent Management</option>
+                            <option value="CSRD_DOUBLE_MATERIALITY">CSRD Double Materiality</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Analyze Crosswalk</button>
+                </form>
+                <div id="crosswalkResult" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = '/api';
+        
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Load data for specific tabs
+            if (tabName === 'entities') {
+                loadEntities();
+            } else if (tabName === 'findings') {
+                loadFindings();
+            }
+        }
+        
+        // Statistics
+        async function refreshStatistics() {
+            try {
+                const [kgStats, docStats] = await Promise.all([
+                    fetch(`${API_BASE}/knowledge-graph/statistics`).then(r => r.json()),
+                    fetch(`${API_BASE}/documents/statistics`).then(r => r.json())
+                ]);
+                
+                document.getElementById('totalDocuments').textContent = kgStats.node_types?.document || 0;
+                document.getElementById('totalEntities').textContent = kgStats.node_types?.entity || 0;
+                document.getElementById('totalFindings').textContent = kgStats.node_types?.finding || 0;
+            } catch (error) {
+                console.error('Error refreshing statistics:', error);
+            }
+        }
+        
+        // Document Processing
+        document.getElementById('documentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('docTitle').value,
+                document_type: document.getElementById('docType').value,
+                source: document.getElementById('docSource').value,
+                content: document.getElementById('docContent').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/documents/upload`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResult('documentResult', `
+                        <div class="alert alert-success">
+                            <strong>Document processed successfully!</strong><br>
+                            Document ID: ${result.document_id}<br>
+                            Entities identified: ${result.extracted_entities.length}<br>
+                            Frameworks: ${result.identified_frameworks.join(', ')}<br>
+                            Confidence: ${(result.confidence_score * 100).toFixed(1)}%
+                        </div>
+                    `);
+                    document.getElementById('documentForm').reset();
+                    refreshStatistics();
+                } else {
+                    showResult('documentResult', `
+                        <div class="alert alert-error">
+                            <strong>Error:</strong> ${result.detail}
+                        </div>
+                    `);
+                }
+            } catch (error) {
+                showResult('documentResult', `
+                    <div class="alert alert-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `);
+            }
+        });
+        
+        // Entity Management
+        document.getElementById('entityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('entityName').value,
+                type: document.getElementById('entityType').value,
+                geography: document.getElementById('entityGeography').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/entities`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResult('entityResult', `
+                        <div class="alert alert-success">
+                            <strong>Entity created successfully!</strong><br>
+                            Entity ID: ${result.entity_id}
+                        </div>
+                    `);
+                    document.getElementById('entityForm').reset();
+                    loadEntities();
+                    refreshStatistics();
+                } else {
+                    showResult('entityResult', `
+                        <div class="alert alert-error">
+                            <strong>Error:</strong> ${result.detail}
+                        </div>
+                    `);
+                }
+            } catch (error) {
+                showResult('entityResult', `
+                    <div class="alert alert-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `);
+            }
+        });
+        
+        async function loadEntities() {
+            try {
+                const response = await fetch(`${API_BASE}/entities`);
+                const data = await response.json();
+                
+                const entitiesList = document.getElementById('entitiesList');
+                if (data.entities.length === 0) {
+                    entitiesList.innerHTML = '<p>No entities found. Create one above.</p>';
+                } else {
+                    entitiesList.innerHTML = data.entities.map(entity => `
+                        <div class="framework-item" style="margin: 0.5rem 0;">
+                            <strong>${entity.name}</strong> (${entity.id})<br>
+                            <small>Type: ${entity.entity_type} | Geography: ${entity.geography}</small>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading entities:', error);
+            }
+        }
+        
+        // Helper function to show results
+        function showResult(elementId, html) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = html;
+            element.classList.remove('hidden');
+        }
+        
+        // Initialize
+        refreshStatistics();
+    </script>
+</body>
+</html>
