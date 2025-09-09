@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.pyc
+*.pyo
+
+# Virtual environments
+graphrag-env/
+gr​aphrag-envsource/
+venv/
+.env
+
+# macOS
+.DS_Store
+
+# Data
+input/
+data/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
